@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#08784f">
+  <meta name="description" content="Voluntary support for independent software, integrations and other digital projects by Milan Kucharčík.">
+  <title>Support independent development</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f3f7f5;
+      --card: #ffffff;
+      --surface: #edf5f1;
+      --text: #17201c;
+      --muted: #58635e;
+      --line: #d5e1db;
+      --brand: #08784f;
+      --brand-strong: #05633f;
+      --on-brand: #ffffff;
+      --focus: #f2b84b;
+      --shadow: 0 18px 48px rgba(11, 68, 47, .12);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #07100c;
+        --card: #101a15;
+        --surface: #15251d;
+        --text: #eef7f2;
+        --muted: #afbbb5;
+        --line: #2d4036;
+        --brand: #32b67a;
+        --brand-strong: #49c88e;
+        --on-brand: #04130c;
+        --focus: #ffc85c;
+        --shadow: 0 20px 56px rgba(0, 0, 0, .38);
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% -10%, color-mix(in srgb, var(--brand) 18%, transparent), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      font: 16px/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    main {
+      width: min(100% - 32px, 720px);
+      margin: 0 auto;
+      padding: 28px 0 48px;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 16px;
+    }
+
+    .languages {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--card);
+    }
+
+    .languages button {
+      min-width: 44px;
+      min-height: 40px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .languages button[aria-pressed="true"] {
+      background: var(--brand);
+      color: var(--on-brand);
+    }
+
+    .card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+
+    header {
+      padding: 30px;
+      background: linear-gradient(145deg, var(--brand), var(--brand-strong));
+      color: var(--on-brand);
+      text-align: center;
+    }
+
+    .mark {
+      display: grid;
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 18px;
+      place-items: center;
+      border-radius: 24px;
+      background: color-mix(in srgb, var(--on-brand) 15%, transparent);
+    }
+
+    .mark svg { width: 56px; height: 56px; }
+    h1 { margin: 0; font-size: clamp(1.9rem, 7vw, 2.65rem); line-height: 1.1; }
+    header p { max-width: 500px; margin: 12px auto 0; opacity: .9; }
+
+    .content { padding: 28px; }
+    .intro { margin: 0 0 24px; color: var(--muted); }
+
+    .payment {
+      display: grid;
+      grid-template-columns: 210px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .qr-wrap {
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: #ffffff;
+    }
+
+    .qr-wrap img { display: block; width: 100%; height: auto; }
+
+    dl { margin: 0; }
+    .row { padding: 0 0 14px; }
+    .row:last-child { padding-bottom: 0; }
+    dt { color: var(--muted); font-size: .82rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+    dd { margin: 3px 0 0; font-weight: 650; overflow-wrap: anywhere; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border: 1px solid var(--brand);
+      border-radius: 999px;
+      background: var(--brand);
+      color: var(--on-brand);
+      font: inherit;
+      font-weight: 750;
+      cursor: pointer;
+    }
+    .button.secondary { background: transparent; color: var(--brand); }
+    button:focus-visible, a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+    .notice {
+      margin: 26px 0 0;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: .93rem;
+    }
+
+    footer { padding: 22px 28px 28px; color: var(--muted); font-size: .86rem; text-align: center; }
+    #copy-status { min-height: 1.5em; margin: 12px 0 0; color: var(--brand); font-weight: 650; }
+
+    @media (max-width: 580px) {
+      main { width: min(100% - 20px, 720px); padding-top: 16px; }
+      header, .content { padding: 24px 20px; }
+      .payment { grid-template-columns: 1fr; }
+      .qr-wrap { width: min(100%, 250px); margin: 0 auto; }
+      .actions { flex-direction: column; }
+      .button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <nav class="toolbar" aria-label="Language">
+      <div class="languages">
+        <button type="button" data-language="en" aria-pressed="true">EN</button>
+        <button type="button" data-language="cs" aria-pressed="false">CZ</button>
+        <button type="button" data-language="de" aria-pressed="false">DE</button>
+      </div>
+    </nav>
+
+    <article class="card">
+      <header>
+        <div class="mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M32 53 15 38C5 29 11 12 24 16c4 1 6 4 8 7 2-3 4-6 8-7 13-4 19 13 9 22L32 53z"/>
+            <path d="m27 28-6 5 6 5M37 28l6 5-6 5" stroke="#ffc45c"/>
+          </svg>
+        </div>
+        <h1 data-i18n="title">Support independent development</h1>
+        <p data-i18n="subtitle">Help maintain and improve independent software, integrations and other digital projects.</p>
+      </header>
+
+      <div class="content">
+        <p class="intro" data-i18n="intro">If one of my projects is useful to you, you can support its continued independent development with a voluntary bank transfer. Thank you.</p>
+
+        <section class="payment" aria-labelledby="payment-heading">
+          <h2 id="payment-heading" hidden data-i18n="paymentHeading">Payment details</h2>
+          <div class="qr-wrap">
+            <img src="qr-payment.svg" width="181" height="181" alt="QR payment code" data-i18n-alt="qrAlt">
+          </div>
+
+          <dl>
+            <div class="row">
+              <dt data-i18n="accountLabel">Czech account</dt>
+              <dd>3477849013/3030</dd>
+            </div>
+            <div class="row">
+              <dt>IBAN</dt>
+              <dd>CZ40 3030 0000 0034 7784 9013</dd>
+            </div>
+            <div class="row">
+              <dt>BIC / SWIFT</dt>
+              <dd>AIRACZPP</dd>
+            </div>
+          </dl>
+        </section>
+
+        <div class="actions">
+          <button class="button" type="button" id="copy-iban" data-i18n="copyIban">Copy IBAN</button>
+          <button class="button secondary" type="button" id="copy-payment" data-i18n="copyPayment">Copy payment details</button>
+        </div>
+        <p id="copy-status" role="status" aria-live="polite"></p>
+
+        <p class="notice" data-i18n="notice">Support is entirely voluntary. It does not unlock features, services, priority support or any other benefit. Every published project remains the same for everyone.</p>
+      </div>
+
+      <footer data-i18n="footer">This static page uses no cookies, analytics or tracking and sends no data to the developer.</footer>
+    </article>
+  </main>
+
+  <script>
+    const translations = {
+      en: {
+        title: "Support independent development",
+        subtitle: "Help maintain and improve independent software, integrations and other digital projects.",
+        intro: "If one of my projects is useful to you, you can support its continued independent development with a voluntary bank transfer. Thank you.",
+        paymentHeading: "Payment details",
+        qrAlt: "QR payment code containing the account for voluntary development support",
+        accountLabel: "Czech account",
+        copyIban: "Copy IBAN",
+        copyPayment: "Copy payment details",
+        copiedIban: "IBAN copied.",
+        copiedPayment: "Payment details copied.",
+        copyFailed: "Copying failed. Select and copy the details manually.",
+        notice: "Support is entirely voluntary. It does not unlock features, services, priority support or any other benefit. Every published project remains the same for everyone.",
+        footer: "This static page uses no cookies, analytics or tracking and sends no data to the developer."
+      },
+      cs: {
+        title: "Podpořte nezávislý vývoj",
+        subtitle: "Pomozte udržovat a dále zlepšovat nezávislý software, integrace a další digitální projekty.",
+        intro: "Pokud je pro vás některý z mých projektů užitečný, můžete jeho další nezávislý vývoj dobrovolně podpořit bankovním převodem. Děkuji.",
+        paymentHeading: "Platební údaje",
+        qrAlt: "QR platba obsahující účet pro dobrovolnou podporu vývoje",
+        accountLabel: "Český účet",
+        copyIban: "Kopírovat IBAN",
+        copyPayment: "Kopírovat platební údaje",
+        copiedIban: "IBAN zkopírován.",
+        copiedPayment: "Platební údaje zkopírovány.",
+        copyFailed: "Kopírování se nepodařilo. Označte a zkopírujte údaje ručně.",
+        notice: "Podpora je zcela dobrovolná. Neodemyká žádné funkce, služby, přednostní podporu ani jinou výhodu. Každý zveřejněný projekt zůstává pro všechny stejný.",
+        footer: "Tato statická stránka nepoužívá cookies, analytiku ani sledování a neposílá vývojáři žádná data."
+      },
+      de: {
+        title: "Unabhängige Entwicklung unterstützen",
+        subtitle: "Helfen Sie mit, unabhängige Software, Integrationen und weitere digitale Projekte zu pflegen und weiterzuentwickeln.",
+        intro: "Wenn eines meiner Projekte für Sie hilfreich ist, können Sie dessen weitere unabhängige Entwicklung freiwillig per Banküberweisung unterstützen. Vielen Dank.",
+        paymentHeading: "Zahlungsdaten",
+        qrAlt: "QR-Zahlungscode mit dem Konto zur freiwilligen Unterstützung der Entwicklung",
+        accountLabel: "Tschechisches Konto",
+        copyIban: "IBAN kopieren",
+        copyPayment: "Zahlungsdaten kopieren",
+        copiedIban: "IBAN kopiert.",
+        copiedPayment: "Zahlungsdaten kopiert.",
+        copyFailed: "Kopieren fehlgeschlagen. Markieren und kopieren Sie die Angaben bitte manuell.",
+        notice: "Die Unterstützung ist vollständig freiwillig. Sie schaltet keine Funktionen, Dienste, bevorzugte Betreuung oder sonstigen Vorteile frei. Jedes veröffentlichte Projekt bleibt für alle gleich.",
+        footer: "Diese statische Seite verwendet keine Cookies, Analysen oder Tracking-Funktionen und sendet dem Entwickler keine Daten."
+      }
+    };
+
+    const paymentDetails = "3477849013/3030\nIBAN: CZ4030300000003477849013\nBIC/SWIFT: AIRACZPP";
+    let language = "en";
+
+    function setLanguage(nextLanguage) {
+      language = translations[nextLanguage] ? nextLanguage : "en";
+      document.documentElement.lang = language;
+      document.title = translations[language].title;
+      document.querySelectorAll("[data-i18n]").forEach((element) => {
+        element.textContent = translations[language][element.dataset.i18n];
+      });
+      document.querySelectorAll("[data-i18n-alt]").forEach((element) => {
+        element.alt = translations[language][element.dataset.i18nAlt];
+      });
+      document.querySelectorAll("[data-language]").forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.language === language));
+      });
+      document.getElementById("copy-status").textContent = "";
+    }
+
+    async function copy(text, successKey) {
+      try {
+        await navigator.clipboard.writeText(text);
+        document.getElementById("copy-status").textContent = translations[language][successKey];
+      } catch (error) {
+        document.getElementById("copy-status").textContent = translations[language].copyFailed;
+      }
+    }
+
+    document.querySelectorAll("[data-language]").forEach((button) => {
+      button.addEventListener("click", () => setLanguage(button.dataset.language));
+    });
+    document.getElementById("copy-iban").addEventListener("click", () => copy("CZ4030300000003477849013", "copiedIban"));
+    document.getElementById("copy-payment").addEventListener("click", () => copy(paymentDetails, "copiedPayment"));
+
+    const browserLanguage = (navigator.language || "en").toLowerCase();
+    setLanguage(browserLanguage.startsWith("cs") ? "cs" : browserLanguage.startsWith("de") ? "de" : "en");
+  </script>
+</body>
+</html>
